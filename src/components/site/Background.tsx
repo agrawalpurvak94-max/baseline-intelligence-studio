@@ -1,10 +1,24 @@
-export function StarField({ density = 60 }: { density?: number }) {
+/**
+ * Deterministic PRNG so the server and client render identical star fields.
+ * Math.random() here caused a React hydration mismatch on every page using PageHero.
+ */
+function seededRandom(seed: number) {
+  let s = seed;
+  return () => {
+    s = (s * 9301 + 49297) % 233280;
+    return s / 233280;
+  };
+}
+
+export function StarField({ density = 60, seed = 11 }: { density?: number; seed?: number }) {
+  const rand = seededRandom(seed + density);
   const stars = Array.from({ length: density }, (_, i) => {
-    const top = Math.random() * 100;
-    const left = Math.random() * 100;
-    const size = Math.random() * 1.6 + 0.4;
-    const opacity = Math.random() * 0.6 + 0.15;
-    const delay = Math.random() * 6;
+    const top = rand() * 100;
+    const left = rand() * 100;
+    const size = rand() * 1.6 + 0.4;
+    const opacity = rand() * 0.6 + 0.15;
+    const delay = rand() * 6;
+    const duration = 6 + rand() * 6;
     return (
       <span
         key={i}
@@ -15,17 +29,24 @@ export function StarField({ density = 60 }: { density?: number }) {
           width: size,
           height: size,
           opacity,
-          animation: `particle-drift ${6 + Math.random() * 6}s ease-in-out ${delay}s infinite`,
+          animation: `particle-drift ${duration}s ease-in-out ${delay}s infinite`,
         }}
       />
     );
   });
-  return <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">{stars}</div>;
+  return (
+    <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+      {stars}
+    </div>
+  );
 }
 
 export function PurpleAurora({ className = "" }: { className?: string }) {
   return (
-    <div aria-hidden className={`pointer-events-none absolute inset-0 overflow-hidden ${className}`}>
+    <div
+      aria-hidden
+      className={`pointer-events-none absolute inset-0 overflow-hidden ${className}`}
+    >
       <div
         className="absolute left-1/2 top-1/2 h-[900px] w-[900px] -translate-x-1/2 -translate-y-1/2 rounded-full"
         style={{

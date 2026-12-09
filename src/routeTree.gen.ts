@@ -16,9 +16,12 @@ import { Route as ContactRouteImport } from './routes/contact'
 import { Route as InsightsRouteImport } from './routes/insights'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SystemsRouteImport } from './routes/systems'
+import { Route as TechnologyRouteImport } from './routes/technology'
 import { Route as CapabilitiesSlugRouteImport } from './routes/capabilities.$slug'
 import { Route as IndustriesIndexRouteImport } from './routes/industries.index'
 import { Route as IndustriesSlugRouteImport } from './routes/industries.$slug'
+import { Route as ServicesIndexRouteImport } from './routes/services.index'
+import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
 import { Route as SolutionsIndexRouteImport } from './routes/solutions.index'
 import { Route as SolutionsSlugRouteImport } from './routes/solutions.$slug'
 import { Route as WorkIndexRouteImport } from './routes/work.index'
@@ -59,6 +62,11 @@ const SystemsRoute = SystemsRouteImport.update({
   path: '/systems',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TechnologyRoute = TechnologyRouteImport.update({
+  id: '/technology',
+  path: '/technology',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CapabilitiesSlugRoute = CapabilitiesSlugRouteImport.update({
   id: '/$slug',
   path: '/$slug',
@@ -72,6 +80,16 @@ const IndustriesIndexRoute = IndustriesIndexRouteImport.update({
 const IndustriesSlugRoute = IndustriesSlugRouteImport.update({
   id: '/industries/$slug',
   path: '/industries/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesIndexRoute = ServicesIndexRouteImport.update({
+  id: '/services/',
+  path: '/services/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesSlugRoute = ServicesSlugRouteImport.update({
+  id: '/services/$slug',
+  path: '/services/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SolutionsIndexRoute = SolutionsIndexRouteImport.update({
@@ -103,11 +121,14 @@ export interface FileRoutesByFullPath {
   '/insights': typeof InsightsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/systems': typeof SystemsRoute
+  '/technology': typeof TechnologyRoute
   '/capabilities/$slug': typeof CapabilitiesSlugRoute
   '/industries/$slug': typeof IndustriesSlugRoute
+  '/services/$slug': typeof ServicesSlugRoute
   '/solutions/$slug': typeof SolutionsSlugRoute
   '/work/$slug': typeof WorkSlugRoute
   '/industries/': typeof IndustriesIndexRoute
+  '/services/': typeof ServicesIndexRoute
   '/solutions/': typeof SolutionsIndexRoute
   '/work/': typeof WorkIndexRoute
 }
@@ -119,11 +140,14 @@ export interface FileRoutesByTo {
   '/insights': typeof InsightsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/systems': typeof SystemsRoute
+  '/technology': typeof TechnologyRoute
   '/capabilities/$slug': typeof CapabilitiesSlugRoute
   '/industries/$slug': typeof IndustriesSlugRoute
+  '/services/$slug': typeof ServicesSlugRoute
   '/solutions/$slug': typeof SolutionsSlugRoute
   '/work/$slug': typeof WorkSlugRoute
   '/industries': typeof IndustriesIndexRoute
+  '/services': typeof ServicesIndexRoute
   '/solutions': typeof SolutionsIndexRoute
   '/work': typeof WorkIndexRoute
 }
@@ -136,11 +160,14 @@ export interface FileRoutesById {
   '/insights': typeof InsightsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/systems': typeof SystemsRoute
+  '/technology': typeof TechnologyRoute
   '/capabilities/$slug': typeof CapabilitiesSlugRoute
   '/industries/$slug': typeof IndustriesSlugRoute
+  '/services/$slug': typeof ServicesSlugRoute
   '/solutions/$slug': typeof SolutionsSlugRoute
   '/work/$slug': typeof WorkSlugRoute
   '/industries/': typeof IndustriesIndexRoute
+  '/services/': typeof ServicesIndexRoute
   '/solutions/': typeof SolutionsIndexRoute
   '/work/': typeof WorkIndexRoute
 }
@@ -154,11 +181,14 @@ export interface FileRouteTypes {
     | '/insights'
     | '/sitemap.xml'
     | '/systems'
+    | '/technology'
     | '/capabilities/$slug'
     | '/industries/$slug'
+    | '/services/$slug'
     | '/solutions/$slug'
     | '/work/$slug'
     | '/industries/'
+    | '/services/'
     | '/solutions/'
     | '/work/'
   fileRoutesByTo: FileRoutesByTo
@@ -170,11 +200,14 @@ export interface FileRouteTypes {
     | '/insights'
     | '/sitemap.xml'
     | '/systems'
+    | '/technology'
     | '/capabilities/$slug'
     | '/industries/$slug'
+    | '/services/$slug'
     | '/solutions/$slug'
     | '/work/$slug'
     | '/industries'
+    | '/services'
     | '/solutions'
     | '/work'
   id:
@@ -186,11 +219,14 @@ export interface FileRouteTypes {
     | '/insights'
     | '/sitemap.xml'
     | '/systems'
+    | '/technology'
     | '/capabilities/$slug'
     | '/industries/$slug'
+    | '/services/$slug'
     | '/solutions/$slug'
     | '/work/$slug'
     | '/industries/'
+    | '/services/'
     | '/solutions/'
     | '/work/'
   fileRoutesById: FileRoutesById
@@ -203,10 +239,13 @@ export interface RootRouteChildren {
   InsightsRoute: typeof InsightsRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SystemsRoute: typeof SystemsRoute
+  TechnologyRoute: typeof TechnologyRoute
   IndustriesSlugRoute: typeof IndustriesSlugRoute
+  ServicesSlugRoute: typeof ServicesSlugRoute
   SolutionsSlugRoute: typeof SolutionsSlugRoute
   WorkSlugRoute: typeof WorkSlugRoute
   IndustriesIndexRoute: typeof IndustriesIndexRoute
+  ServicesIndexRoute: typeof ServicesIndexRoute
   SolutionsIndexRoute: typeof SolutionsIndexRoute
   WorkIndexRoute: typeof WorkIndexRoute
 }
@@ -262,6 +301,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SystemsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/technology': {
+      id: '/technology'
+      path: '/technology'
+      fullPath: '/technology'
+      preLoaderRoute: typeof TechnologyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/capabilities/$slug': {
       id: '/capabilities/$slug'
       path: '/$slug'
@@ -281,6 +327,20 @@ declare module '@tanstack/react-router' {
       path: '/industries/$slug'
       fullPath: '/industries/$slug'
       preLoaderRoute: typeof IndustriesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/': {
+      id: '/services/'
+      path: '/services'
+      fullPath: '/services/'
+      preLoaderRoute: typeof ServicesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/$slug': {
+      id: '/services/$slug'
+      path: '/services/$slug'
+      fullPath: '/services/$slug'
+      preLoaderRoute: typeof ServicesSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/solutions/': {
@@ -334,10 +394,13 @@ const rootRouteChildren: RootRouteChildren = {
   InsightsRoute: InsightsRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SystemsRoute: SystemsRoute,
+  TechnologyRoute: TechnologyRoute,
   IndustriesSlugRoute: IndustriesSlugRoute,
+  ServicesSlugRoute: ServicesSlugRoute,
   SolutionsSlugRoute: SolutionsSlugRoute,
   WorkSlugRoute: WorkSlugRoute,
   IndustriesIndexRoute: IndustriesIndexRoute,
+  ServicesIndexRoute: ServicesIndexRoute,
   SolutionsIndexRoute: SolutionsIndexRoute,
   WorkIndexRoute: WorkIndexRoute,
 }
