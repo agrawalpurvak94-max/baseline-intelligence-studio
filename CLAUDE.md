@@ -170,9 +170,9 @@ Written from the project's own engineering documentation (`C:\elevatenow`: `POC_
 Describes architecture and engineering scope only. Contains **no** revenue, conversion, accuracy,
 latency or WER figure, and no claim of production rollout or CRM integration — the documentation
 explicitly places Salesforce integration out of scope and records several capability constraints.
-The customer is anonymised ("Consultation-led business — distributed consultant team"), consistent
-with every other entry. **Open item:** the owner may wish to name the customer; that requires their
-authorisation and is a one-line change in `work.index.tsx` and the entry's `businessContext`.
+The customer is **named with the owner's authorisation, given 2026-12-09** ("Elevate Now —
+consultation-led revenue operations"). This is the only named customer on the site; every other
+entry remains anonymised. Do not name a further customer without the same explicit authorisation.
 
 ---
 
@@ -242,16 +242,28 @@ authorisation and is a one-line change in `work.index.tsx` and the entry's `busi
 
 ---
 
-## 11. Outstanding items / next steps
+## 11. Deployment record
 
-1. **Deployment is not done.** These changes are committed to the working tree only. The Netlify
-   account reachable from the implementing session was a different team (`FinCommand`), so no
-   deploy preview could be produced from there. Push the branch and review the Netlify deploy
-   preview before promoting to production.
-2. **Naming the entry-7 customer** — needs owner authorisation (§6).
-3. **`__root.tsx` type error** — pre-existing, worth fixing.
-4. **Footer "Privacy" link** was a dead `#` anchor; it is currently replaced by a Contact link.
+Shipped to production on **2026-12-09**.
+
+- Branch `feature/enterprise-ai-positioning` → PR #2 → merged to `main` (`53d486a`).
+- Netlify project: **`studiobaselineai`**. The deploy preview
+  (`deploy-preview-2--studiobaselineai.netlify.app`) was verified before promotion.
+  Production: **https://leadryze.in/**.
+- Verified on production after deploy: 53/53 routes 200 · 0 internal-stage phrases ·
+  0 partner claims · 0 horizontal overflow, broken images, missing `alt` or console errors at
+  1440/1366/820/390 · mega menu and mobile drawer each expose all 8 services.
+- Owner approvals, 2026-12-09: deploy to production · name Elevate Now as the customer ·
+  founder bio wording as written.
+
+## 12. Outstanding items / next steps
+
+1. **`__root.tsx` type error** — pre-existing (`errorComponent` prop typing), worth fixing.
+2. **Footer "Privacy" link** was a dead `#` anchor and is currently replaced by a Contact link.
    A real privacy policy page is still outstanding.
-5. **Vision AI** has no customer evidence. It stays a solution page until it does.
-6. The homepage founder bio still reads "experience across … Google and Microsoft" — confirm this
-   is how the owner wants it phrased publicly.
+3. **Vision AI** has no customer evidence. It stays a solution page until it does.
+4. **The repo is not prettier-clean.** Running `eslint --fix` across `src/` reformats many
+   untouched files; that churn was deliberately reverted during this work. Decide whether to
+   format the repo in one dedicated commit.
+5. `package-lock.json` sits untracked in the repo root while the project uses `bun.lock`.
+   Worth removing or ignoring.
